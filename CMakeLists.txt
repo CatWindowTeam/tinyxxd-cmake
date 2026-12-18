@@ -4,7 +4,7 @@ include(CheckIPOSupported)
 
 
 check_ipo_supported(RESULT ipo_supported LANGUAGES C)
-add_executable(${PROJECT_NAME} main.c)
+add_executable(${PROJECT_NAME} main.c RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 if(ipo_supported)
 	set_property(TARGET ${PROJECT_NAME} PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
 endif()
